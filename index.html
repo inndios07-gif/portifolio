@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Portifólio</title>
+</head>
+
+<body>
+    <div class="particulas"></div>
+    <nav class="navegacao">
+        <ul class="Menu">
+            <li>
+                <a href="#inicio" class="link-menu">Início</a>
+            </li>
+            <li>
+                <a href="#sobre" class="link-menu">Sobre</a>
+            </li>
+            <li>
+                <a href="#projetos" class="link-menu">Projetos</a>
+            </li>
+            <li>
+                <a href="#contatos" class="link-menu">Contato</a>
+            </li>
+
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+
+        <img src="img/foto.jpg" alt="Foto de Arnaldo Oliveira" class="foto-perfil">
+        <h1>Arnaldo Oliveira</h1>
+        <p class="subtitulo">Desenvolvedor Front-End</p>
+
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Profissional com experiência em Administração e Tecnologia da Informação, atuando em desenvolvimento de
+                software,
+                instalação e manutenção de hardware, atendimento ao cliente (Help Desk)
+                e suporte em TI e ERP. Possui habilidades em modelagem e desenvolvimento de banco de dados,
+                além de conhecimentos em Git, Python, HTML, CSS, VBA, JavaScript e Power BI.
+                Familiaridade com ferramentas como Jira e práticas de análise de dados e processos BPM,
+                com foco em otimização de fluxos e melhoria contínua. Motivado a contribuir com soluções
+                inovadoras e agregar valor à empresa por meio da integração entre tecnologia e gestão,
+                visando eficiência operacional e resultados sustentáveis.
+
+            </p>
+
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo"> Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card">
+                <img src="img/Portifolio1.jpg" alt="Projeto 1" class="projeto-imagem">
+                <div class="projeto-conteudo">
+                    <h3 class="projeto-titulo">Certificações</h3>
+                    <p class="projeto-descricao">Profissional comprometido com o aprendizado contínuo, buscando
+                        constantemente aprimorar conhecimentos e habilidades.</p>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="img/Portifolio2.jpg" alt="Projeto 2" class="projeto-imagem">
+                <div class="projeto-conteudo">
+                    <h3 class="projeto-titulo">Projetos Desenvolvidos</h3>
+                    <p class="projeto-descricao">Desenvolvimento de projetos focados em inovação, qualidade e
+                        resultados. Atuação desde o planejamento até a implementação.</p>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="img/Portifolio3.jpg" alt="Projeto 3" class="projeto-imagem">
+                <div class="projeto-conteudo">
+                    <h3 class="projeto-titulo">Curriculo</h3>
+                    <p class="projeto-descricao">Profissional dedicado, com foco em resultados, organização e
+                        desenvolvimento contínuo. as.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="formulario-contato" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input type="text" placeholder="Nome" required class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <input type="email" placeholder="E-mail" required class="campo-form" id="email">
+            </div>
+            <div class="grupo-form">
+                <textarea placeholder="Mensagem" required class="textarea-form" id="mensagem"></textarea>
+            </div>
+            <div class="grupo-form">
+                <button type="submit" class="botao-form">Enviar Whatsapp</button>
+            </div>
+        </form>
+    </section>
+
+    <script>
+
+        function enviarWhats(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone = '5581983287252';
+
+            const texto = `Olá, me chamo ${nome}, meu e-mail é ${email}, mensagem: ${mensagem}`;
+            const msgFormatada = encodeURIComponent(texto);
+
+            const url = `https://api.whatsapp.com/send?phone=${telefone}&text=${msgFormatada}`;
+            console.log(url);    
+
+            window.open(url, '_blank');
+        }
+
+    </script>
+</body>
+
+</html>
